@@ -8,24 +8,25 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
     ::-webkit-scrollbar { display: none; }
-    * { -webkit-tap-highlight-color: transparent; }
+    * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+    body { background-color: #000; color: #fff; font-family: system-ui, -apple-system, sans-serif; }
     .gold-grad { background: linear-gradient(135deg, #FACC15 0%, #D4AF37 50%, #996515 100%); }
     .gold-border { border-color: rgba(212, 175, 55, 0.35); }
   </style>
 </head>
-<body class="bg-black text-white min-h-screen flex justify-center selection:bg-yellow-500 selection:text-black">
+<body class="min-h-screen flex justify-center bg-black">
 
   <div class="w-full max-w-md min-h-screen bg-neutral-950 flex flex-col pb-24 relative border-x border-neutral-900 shadow-2xl">
     
-    <!-- CABEÇALHO -->
+    <!-- HEADER -->
     <header class="sticky top-0 z-40 bg-neutral-950/95 backdrop-blur border-b gold-border px-4 py-3 flex justify-between items-center">
-      <div class="flex items-center gap-2">
-        <div class="w-8 h-8 rounded-lg gold-grad p-[1px] flex items-center justify-center">
-          <div class="w-full h-full bg-neutral-950 rounded-[7px] flex items-center justify-center font-black text-xs text-yellow-400">LV</div>
+      <div class="flex items-center gap-2.5">
+        <div id="header-avatar-box" class="w-8 h-8 rounded-full gold-grad p-[1px] overflow-hidden flex items-center justify-center">
+          <div id="header-avatar" class="w-full h-full bg-neutral-950 rounded-full flex items-center justify-center text-xs font-black text-yellow-400 overflow-hidden">LV</div>
         </div>
         <div>
-          <span class="text-[9px] font-black uppercase tracking-wider text-yellow-400 block">Studio LV</span>
-          <h1 class="text-sm font-black uppercase text-white">Arena LV</h1>
+          <span class="text-[9px] font-black uppercase tracking-wider text-yellow-400 block leading-tight">Studio LV</span>
+          <h1 class="text-sm font-black uppercase text-white leading-tight">Arena LV</h1>
         </div>
       </div>
       <div class="flex items-center gap-1.5 bg-neutral-900 border gold-border px-2.5 py-1 rounded-full">
@@ -34,18 +35,18 @@
       </div>
     </header>
 
-    <!-- MODAL DE CADASTRO (PRIMEIRO ACESSO) -->
+    <!-- MODAL CADASTRO (PRIMEIRO ACESSO) -->
     <div id="modal-cadastro" class="fixed inset-0 z-50 bg-black/95 p-5 flex items-center justify-center hidden">
       <div class="w-full bg-neutral-900 border gold-border rounded-2xl p-5 space-y-4">
         <div class="text-center">
           <h2 class="text-base font-black uppercase text-white">Entrar na Arena LV</h2>
-          <p class="text-xs text-neutral-400">Informe seus dados para pontuar no ranking oficial.</p>
+          <p class="text-xs text-neutral-400">Cadastre-se para pontuar no ranking oficial.</p>
         </div>
         <form onsubmit="cadastrarUsuario(event)" class="space-y-3">
-          <input type="text" id="cad-nome" required placeholder="Seu Nome Completo" class="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-3 py-2 text-xs text-white">
-          <input type="text" id="cad-insta" required placeholder="Seu Instagram (@usuario)" class="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-3 py-2 text-xs text-white">
-          <input type="tel" id="cad-whats" required placeholder="WhatsApp (com DDD)" class="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-3 py-2 text-xs text-white">
-          <button type="submit" class="w-full py-3 rounded-xl gold-grad text-black font-black text-xs uppercase">Começar Agora</button>
+          <input type="text" id="cad-nome" required placeholder="Seu Nome Completo" class="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-3 py-2.5 text-xs text-white outline-none">
+          <input type="text" id="cad-insta" required placeholder="Seu Instagram (@usuario)" class="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-3 py-2.5 text-xs text-white outline-none">
+          <input type="tel" id="cad-whats" required placeholder="WhatsApp com DDD" class="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-3 py-2.5 text-xs text-white outline-none">
+          <button type="submit" class="w-full py-3 rounded-xl gold-grad text-black font-black text-xs uppercase tracking-wider">Entrar na Arena</button>
         </form>
       </div>
     </div>
@@ -64,25 +65,37 @@
     <!-- ABA 2: RANKING -->
     <main id="tab-ranking" class="p-4 space-y-3 flex-1 hidden">
       <h2 class="text-sm font-black uppercase flex items-center gap-1.5 text-white">
-        <i data-lucide="trophy" class="w-4 h-4 text-yellow-400"></i> Pódio da Arena LV
+        <i data-lucide="trophy" class="w-4 h-4 text-yellow-400"></i> Pódio da Comunidade
       </h2>
       <div id="lista-ranking" class="space-y-2"></div>
     </main>
 
-    <!-- ABA 3: PERFIL -->
+    <!-- ABA 3: PERFIL COM FOTO EDITÁVEL -->
     <main id="tab-perfil" class="p-4 space-y-4 flex-1 hidden">
-      <div class="bg-neutral-900 border gold-border p-4 rounded-2xl flex items-center gap-3">
-        <div class="w-12 h-12 rounded-full gold-grad p-[2px] flex items-center justify-center">
-          <div id="perfil-avatar" class="w-full h-full bg-neutral-950 rounded-full flex items-center justify-center text-xs font-black text-yellow-400">LV</div>
+      <div class="bg-neutral-900 border gold-border p-4 rounded-2xl flex items-center gap-4">
+        <!-- Foto de Perfil com Botão de Troca -->
+        <div class="relative group">
+          <div class="w-16 h-16 rounded-full gold-grad p-[2px] overflow-hidden flex items-center justify-center">
+            <div id="perfil-avatar" class="w-full h-full bg-neutral-950 rounded-full flex items-center justify-center text-sm font-black text-yellow-400 overflow-hidden">
+              LV
+            </div>
+          </div>
+          <!-- Input invisível para alterar a foto -->
+          <label class="absolute -bottom-1 -right-1 bg-yellow-500 text-black p-1.5 rounded-full cursor-pointer shadow-md">
+            <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+            <input type="file" accept="image/*" class="hidden" onchange="trocarFotoPerfil(event)">
+          </label>
         </div>
-        <div>
-          <h3 id="perfil-nome" class="text-sm font-bold text-white">Aluno</h3>
+        <div class="flex-1">
+          <h3 id="perfil-nome" class="text-sm font-bold text-white">Carregando...</h3>
           <p id="perfil-insta" class="text-xs text-yellow-400">@instagram</p>
+          <span class="text-[10px] text-neutral-400 block mt-1">Toque na câmera para mudar foto</span>
         </div>
       </div>
+
       <div class="grid grid-cols-2 gap-3">
         <div class="bg-neutral-900 border border-neutral-800 p-3 rounded-xl text-center">
-          <span class="text-[10px] text-neutral-400 uppercase font-black">Pontuação</span>
+          <span class="text-[10px] text-neutral-400 uppercase font-black">Pontuação Total</span>
           <p id="perfil-pts" class="text-2xl font-black text-yellow-400 mt-1">0</p>
         </div>
         <div class="bg-neutral-900 border border-neutral-800 p-3 rounded-xl text-center">
@@ -90,40 +103,41 @@
           <p id="perfil-streak" class="text-2xl font-black text-white mt-1">0</p>
         </div>
       </div>
-      <button onclick="fazerLogout()" class="w-full py-2.5 rounded-xl border border-neutral-800 text-xs text-neutral-400 hover:text-red-400">Sair da Conta</button>
+
+      <button onclick="fazerLogout()" class="w-full py-2.5 rounded-xl border border-neutral-800 text-xs text-neutral-400 hover:text-red-400">
+        Trocar de Aluno / Sair
+      </button>
     </main>
 
-    <!-- ABA 4: GESTOR (ADMIN) -->
+    <!-- ABA 4: GESTOR (ADMIN AO VIVO) -->
     <main id="tab-admin" class="p-4 space-y-4 flex-1 hidden">
-      <!-- Login Admin -->
       <div id="admin-login" class="bg-neutral-900 border gold-border p-5 rounded-2xl text-center space-y-3">
         <i data-lucide="lock" class="w-7 h-7 text-yellow-400 mx-auto"></i>
-        <h3 class="text-xs font-black uppercase text-white">Acesso do Professor / Gestor</h3>
-        <input type="password" id="admin-senha" placeholder="Senha do Administrador" class="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-3 py-2 text-xs text-center text-white">
-        <button onclick="entrarAdmin()" class="w-full py-2 bg-yellow-500 text-black font-black text-xs uppercase rounded-xl">Entrar no Painel</button>
+        <h3 class="text-xs font-black uppercase text-white">Acesso do Professor</h3>
+        <input type="password" id="admin-senha" placeholder="Senha do Administrador" class="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-3 py-2 text-xs text-center text-white outline-none">
+        <button onclick="entrarAdmin()" class="w-full py-2 bg-yellow-500 text-black font-black text-xs uppercase rounded-xl">Acessar Painel</button>
         <p class="text-[10px] text-neutral-500">Senha padrão: <b>123</b></p>
       </div>
 
-      <!-- Painel Liberado -->
       <div id="admin-painel" class="space-y-4 hidden">
         <div class="bg-neutral-900 border gold-border p-4 rounded-2xl space-y-3">
           <h3 class="text-xs font-black uppercase text-yellow-400 flex items-center gap-1.5">
-            <i data-lucide="plus-circle" class="w-4 h-4"></i> Criar Nova Atividade / Aulão
+            <i data-lucide="plus-circle" class="w-4 h-4"></i> Nova Atividade / Aulão
           </h3>
           <form onsubmit="adicionarAtividade(event)" class="space-y-2">
-            <input type="text" id="atv-nome" required placeholder="Nome da Atividade (Ex: Aulão de Sábado)" class="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-3 py-2 text-xs text-white">
-            <input type="number" id="atv-pontos" required placeholder="Valor em Pontos (Ex: 30)" class="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-3 py-2 text-xs text-white">
-            <button type="submit" class="w-full py-2.5 gold-grad text-black font-black text-xs uppercase rounded-xl">+ Salvar Atividade</button>
+            <input type="text" id="atv-nome" required placeholder="Ex: Aulão de Sábado, Corrida..." class="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-3 py-2 text-xs text-white outline-none">
+            <input type="number" id="atv-pontos" required placeholder="Pontos (Ex: 30)" class="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-3 py-2 text-xs text-white outline-none">
+            <button type="submit" class="w-full py-2.5 gold-grad text-black font-black text-xs uppercase rounded-xl">+ Cadastrar Atividade</button>
           </form>
 
           <div class="border-t border-neutral-800 pt-3">
-            <h4 class="text-[10px] font-black uppercase text-neutral-400 mb-2">Atividades Cadastradas:</h4>
+            <h4 class="text-[10px] font-black uppercase text-neutral-400 mb-2">Atividades Ativas:</h4>
             <div id="admin-atividades-lista" class="space-y-1.5"></div>
           </div>
         </div>
 
         <button onclick="compartilharWhatsApp()" class="w-full py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs uppercase rounded-xl flex items-center justify-center gap-2">
-          <i data-lucide="share-2" class="w-4 h-4"></i> Copiar Mensagem de Convite
+          <i data-lucide="share-2" class="w-4 h-4"></i> Copiar Convite para o WhatsApp
         </button>
 
         <div class="bg-neutral-900 border border-neutral-800 p-4 rounded-2xl">
@@ -133,7 +147,7 @@
       </div>
     </main>
 
-    <!-- MODAL DE CHECK-IN (POSTAR FOTO) -->
+    <!-- MODAL DE CHECK-IN -->
     <div id="modal-checkin" class="fixed inset-0 z-50 bg-black/90 p-4 flex items-end sm:items-center justify-center hidden">
       <div class="w-full max-w-sm bg-neutral-900 border gold-border rounded-2xl p-4 space-y-3">
         <div class="flex justify-between items-center border-b border-neutral-800 pb-2">
@@ -142,24 +156,24 @@
         </div>
         <form onsubmit="salvarTreino(event)" class="space-y-3">
           <div class="relative w-full aspect-video bg-neutral-950 border border-neutral-800 rounded-xl flex items-center justify-center overflow-hidden cursor-pointer">
-            <input type="file" id="input-foto" accept="image/*" required onchange="carregarFoto(event)" class="absolute inset-0 opacity-0 z-10 cursor-pointer">
+            <input type="file" id="input-foto" accept="image/*" required onchange="carregarFotoTreino(event)" class="absolute inset-0 opacity-0 z-10 cursor-pointer">
             <img id="preview-foto" class="absolute inset-0 w-full h-full object-cover hidden">
             <div id="ph-foto" class="text-center">
               <i data-lucide="camera" class="w-6 h-6 text-neutral-500 mx-auto"></i>
-              <span class="text-[11px] text-neutral-400 block mt-1">Toque para adicionar foto</span>
+              <span class="text-[11px] text-neutral-400 block mt-1">Toque para tirar ou escolher foto</span>
             </div>
           </div>
           <div>
-            <label class="text-[10px] uppercase font-bold text-yellow-400 block mb-1">Selecione a Atividade:</label>
+            <label class="text-[10px] uppercase font-bold text-yellow-400 block mb-1">Atividade:</label>
             <select id="select-atividade" class="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-2.5 py-2 text-xs text-white"></select>
           </div>
-          <input type="text" id="input-legenda" required placeholder="Como foi o treino de hoje?" class="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-3 py-2 text-xs text-white">
-          <button type="submit" class="w-full py-3 gold-grad text-black font-black text-xs uppercase rounded-xl">Publicar e Ganhar Pontos</button>
+          <input type="text" id="input-legenda" required placeholder="Como foi o treino?" class="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-3 py-2 text-xs text-white outline-none">
+          <button type="submit" id="btn-salvar-treino" class="w-full py-3 gold-grad text-black font-black text-xs uppercase rounded-xl">Publicar e Pontuar</button>
         </form>
       </div>
     </div>
 
-    <!-- NAVEGAÇÃO INFERIOR -->
+    <!-- BARRA INFERIOR -->
     <nav class="fixed bottom-0 z-40 w-full max-w-md bg-neutral-950/95 backdrop-blur border-t gold-border px-4 py-2 flex justify-around items-center">
       <button onclick="mudarAba('feed')" id="btn-feed" class="flex flex-col items-center gap-1 text-yellow-400">
         <i data-lucide="layout-grid" class="w-5 h-5"></i>
@@ -185,17 +199,17 @@
 
   <script>
     const SENHA_ADMIN = "123";
-    const ATIVIDADES_INICIAIS = [
-      { id: '1', nome: 'Treino Musculação Studio LV', pontos: 20 },
-      { id: '2', nome: 'Mobilidade & Coluna Blindada', pontos: 20 },
-      { id: '3', nome: 'Aulão Coletivo Especial', pontos: 35 }
+    const ATIVIDADES_PADRAO = [
+      { id: '1', nome: 'Musculação Studio LV', pontos: 20 },
+      { id: '2', nome: 'Mobilidade & Coluna', pontos: 20 },
+      { id: '3', nome: 'Aulão Coletivo LV', pontos: 35 }
     ];
 
     let usuarioAtual = JSON.parse(localStorage.getItem('alv_usuario')) || null;
     let alunos = JSON.parse(localStorage.getItem('alv_alunos')) || [];
     let posts = JSON.parse(localStorage.getItem('alv_posts')) || [];
-    let atividades = JSON.parse(localStorage.getItem('alv_atividades')) || ATIVIDADES_INICIAIS;
-    let fotoBase64 = null;
+    let atividades = JSON.parse(localStorage.getItem('alv_atividades')) || ATIVIDADES_PADRAO;
+    let fotoTreinoComprimida = null;
 
     window.onload = () => {
       lucide.createIcons();
@@ -209,6 +223,75 @@
       renderizarRanking();
     };
 
+    // COMPRESSOR UNIVERSAL DE IMAGEM PARA CELULAR (Evita travar o LocalStorage)
+    function comprimirImagem(file, maxLargura, qualidade, callback) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          let w = img.width;
+          let h = img.height;
+          if (w > maxLargura) {
+            h = Math.round((h * maxLargura) / w);
+            w = maxLargura;
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          const base64Comprimida = canvas.toDataURL('image/jpeg', qualidade);
+          callback(base64Comprimida);
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // TROCA DE FOTO DE PERFIL DO ALUNO
+    function trocarFotoPerfil(e) {
+      const file = e.target.files[0];
+      if (!file || !usuarioAtual) return;
+
+      comprimirImagem(file, 200, 0.7, (base64) => {
+        usuarioAtual.foto = base64;
+        
+        // Atualiza na lista de alunos
+        const idx = alunos.findIndex(a => a.id === usuarioAtual.id);
+        if (idx !== -1) alunos[idx].foto = base64;
+        
+        // Atualiza nos posts do aluno
+        posts.forEach(p => {
+          if (p.userId === usuarioAtual.id) p.userFoto = base64;
+        });
+
+        localStorage.setItem('alv_usuario', JSON.stringify(usuarioAtual));
+        localStorage.setItem('alv_alunos', JSON.stringify(alunos));
+        localStorage.setItem('alv_posts', JSON.stringify(posts));
+
+        atualizarDadosUsuario();
+        renderizarRanking();
+        renderizarFeed();
+        alert('Foto de perfil atualizada com sucesso!');
+      });
+    }
+
+    function carregarFotoTreino(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const preview = document.getElementById('preview-foto');
+      const placeholder = document.getElementById('ph-foto');
+
+      // Comprime a foto tirada no celular para no máximo 600px de largura
+      comprimirImagem(file, 600, 0.6, (base64) => {
+        fotoTreinoComprimida = base64;
+        preview.src = base64;
+        preview.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+      });
+    }
+
     function cadastrarUsuario(e) {
       e.preventDefault();
       const novo = {
@@ -216,6 +299,7 @@
         nome: document.getElementById('cad-nome').value.trim(),
         instagram: document.getElementById('cad-insta').value.trim(),
         whatsapp: document.getElementById('cad-whats').value.trim(),
+        foto: null,
         pontos: 0,
         streak: 0
       };
@@ -235,7 +319,18 @@
       document.getElementById('perfil-insta').innerText = usuarioAtual.instagram;
       document.getElementById('perfil-pts').innerText = usuarioAtual.pontos || 0;
       document.getElementById('perfil-streak').innerText = usuarioAtual.streak || 0;
-      document.getElementById('perfil-avatar').innerText = usuarioAtual.nome.substring(0, 2).toUpperCase();
+
+      // Renderiza foto ou iniciais
+      const avatarBox = document.getElementById('perfil-avatar');
+      const headerBox = document.getElementById('header-avatar');
+      if (usuarioAtual.foto) {
+        avatarBox.innerHTML = `<img src="${usuarioAtual.foto}" class="w-full h-full object-cover">`;
+        headerBox.innerHTML = `<img src="${usuarioAtual.foto}" class="w-full h-full object-cover">`;
+      } else {
+        const iniciais = usuarioAtual.nome.substring(0, 2).toUpperCase();
+        avatarBox.innerText = iniciais;
+        headerBox.innerText = iniciais;
+      }
     }
 
     function renderizarAtividades() {
@@ -248,19 +343,16 @@
       if (listaAdmin) listaAdmin.innerHTML = '';
 
       atividades.forEach(atv => {
-        // Banner no topo do Feed
         const b = document.createElement('div');
         b.className = "p-2.5 rounded-xl bg-neutral-900 border gold-border flex justify-between items-center";
         b.innerHTML = `<span class="text-xs font-bold text-white">${atv.nome}</span><span class="text-xs font-black text-yellow-400 bg-yellow-500/10 px-2 py-0.5 rounded border gold-border">+${atv.pontos} pts</span>`;
         banner.appendChild(b);
 
-        // Opção no Checkin
         const opt = document.createElement('option');
         opt.value = atv.id;
         opt.innerText = `${atv.nome} (+${atv.pontos} pts)`;
         select.appendChild(opt);
 
-        // Lista dentro do Admin
         if (listaAdmin) {
           const item = document.createElement('div');
           item.className = "flex justify-between items-center p-2 rounded bg-neutral-950 border border-neutral-800 text-xs";
@@ -291,56 +383,38 @@
       }
     }
 
-    function carregarFoto(e) {
-      const file = e.target.files[0];
-      if (file) {
-        const reader = new FileReader();
-        reader.onload = ev => {
-          fotoBase64 = ev.target.result;
-          const img = document.getElementById('preview-foto');
-          img.src = fotoBase64;
-          img.classList.remove('hidden');
-          document.getElementById('ph-foto').classList.add('hidden');
-        };
-        reader.readAsDataURL(file);
-      }
-    }
-
     function salvarTreino(e) {
       e.preventDefault();
-      if (!fotoBase64) return alert('Selecione uma foto!');
+      if (!fotoTreinoComprimida) return alert('Selecione uma foto!');
 
       const atvId = document.getElementById('select-atividade').value;
       const atv = atividades.find(a => a.id === atvId) || { nome: 'Treino', pontos: 20 };
       const legenda = document.getElementById('input-legenda').value;
 
-      // Soma pontuação
       usuarioAtual.pontos = (usuarioAtual.pontos || 0) + atv.pontos;
       usuarioAtual.streak = (usuarioAtual.streak || 0) + 1;
 
-      // Salva no banco de alunos
       const idx = alunos.findIndex(a => a.id === usuarioAtual.id);
       if (idx !== -1) alunos[idx] = usuarioAtual;
       else alunos.push(usuarioAtual);
       localStorage.setItem('alv_alunos', JSON.stringify(alunos));
       localStorage.setItem('alv_usuario', JSON.stringify(usuarioAtual));
 
-      // Publica no Feed
       posts.unshift({
         id: 'post_' + Date.now(),
+        userId: usuarioAtual.id,
         nome: usuarioAtual.nome,
         instagram: usuarioAtual.instagram,
-        foto: fotoBase64,
+        userFoto: usuarioAtual.foto,
+        foto: fotoTreinoComprimida,
         modalidade: atv.nome,
         pontos: atv.pontos,
         legenda,
-        reacoes
-                reacoes: { fogo: 1, braco: 0 }
+        reacoes: { fogo: 1, braco: 0 }
       });
       localStorage.setItem('alv_posts', JSON.stringify(posts));
 
-      // Limpa campos
-      fotoBase64 = null;
+      fotoTreinoComprimida = null;
       document.getElementById('input-legenda').value = '';
       document.getElementById('preview-foto').classList.add('hidden');
       document.getElementById('ph-foto').classList.remove('hidden');
@@ -350,7 +424,7 @@
       renderizarFeed();
       renderizarRanking();
       mudarAba('feed');
-      alert(`Treino registrado! +${atv.pontos} pontos adicionados!`);
+      alert(`Treino de "${atv.nome}" registrado com sucesso (+${atv.pontos} pts)!`);
     }
 
     function renderizarFeed() {
@@ -367,21 +441,34 @@
       posts.forEach(post => {
         const item = document.createElement('article');
         item.className = "bg-neutral-900 border gold-border rounded-2xl overflow-hidden shadow-lg";
+
+        const fotoUserHTML = post.userFoto 
+          ? `<img src="${post.userFoto}" class="w-full h-full object-cover">`
+          : `<span class="text-[10px] font-black text-yellow-400">${post.nome.substring(0, 2).toUpperCase()}</span>`;
+
         item.innerHTML = `
           <div class="flex items-center justify-between p-3">
-            <div>
-              <p class="text-xs font-bold text-white">${post.nome}</p>
-              <p class="text-[10px] text-yellow-400">${post.instagram}</p>
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-full gold-grad p-[1px] overflow-hidden flex items-center justify-center">
+                <div class="w-full h-full bg-neutral-950 rounded-full flex items-center justify-center overflow-hidden">
+                  ${fotoUserHTML}
+                </div>
+              </div>
+              <div>
+                <p class="text-xs font-bold text-white">${post.nome}</p>
+                <p class="text-[10px] text-yellow-400">${post.instagram}</p>
+              </div>
             </div>
             <span class="text-xs font-black text-yellow-400 bg-yellow-500/10 px-2 py-0.5 rounded border gold-border">+${post.pontos} pts</span>
           </div>
           <img src="${post.foto}" class="w-full aspect-square object-cover bg-black">
           <div class="p-3 space-y-2">
-            <span class="inline-block bg-neutral-950 text-[10px] font-bold px-2 py-0.5 rounded border border-neutral-800 text-neutral-300">${post.modalidade}</span>
+            <span class="inline-block bg-neutral-950 text-[10px] font-bold px-2 py-0.
+            5 rounded border border-neutral-800 text-neutral-300">${post.modalidade}</span>
             <p class="text-xs text-neutral-200">${post.legenda}</p>
             <div class="flex gap-2 pt-1 border-t border-neutral-800">
-              <button onclick="reagir('${post.id}', 'fogo', this)" class="px-2.5 py-1 rounded bg-neutral-950 border border-neutral-800 text-xs text-neutral-300">🔥 <span>${post.reacoes?.fogo || 0}</span></button>
-              <button onclick="reagir('${post.id}', 'braco', this)" class="px-2.5 py-1 rounded bg-neutral-950 border border-neutral-800 text-xs text-neutral-300">💪 <span>${post.reacoes?.braco || 0}</span></button>
+              <button onclick="reagir('${post.id}', 'fogo', this)" class="px-2.5 py-1 rounded bg-neutral-950 border border-neutral-800 text-xs text-neutral-300 active:scale-95 transition-transform">🔥 <span>${post.reacoes?.fogo || 0}</span></button>
+              <button onclick="reagir('${post.id}', 'braco', this)" class="px-2.5 py-1 rounded bg-neutral-950 border border-neutral-800 text-xs text-neutral-300 active:scale-95 transition-transform">💪 <span>${post.reacoes?.braco || 0}</span></button>
             </div>
           </div>
         `;
@@ -414,12 +501,22 @@
       ordenados.forEach((al, i) => {
         const row = document.createElement('div');
         const souEu = usuarioAtual && al.id === usuarioAtual.id;
+        
+        const fotoRankHTML = al.foto 
+          ? `<img src="${al.foto}" class="w-full h-full object-cover">`
+          : `<span class="text-[9px] font-black text-yellow-400">${al.nome.substring(0, 2).toUpperCase()}</span>`;
+
         row.className = `flex justify-between items-center p-3 rounded-xl border ${souEu ? 'bg-yellow-500/10 border-yellow-500' : 'bg-neutral-900 border-neutral-800'}`;
         row.innerHTML = `
-          <div class="flex items-center gap-3">
+          <div class="flex items-center gap-2.5">
             <span class="text-xs font-black text-yellow-400 w-4">#${i + 1}</span>
+            <div class="w-8 h-8 rounded-full gold-grad p-[1px] overflow-hidden flex items-center justify-center">
+              <div class="w-full h-full bg-neutral-950 rounded-full flex items-center justify-center overflow-hidden">
+                ${fotoRankHTML}
+              </div>
+            </div>
             <div>
-              <p class="text-xs font-bold text-white">${al.nome} ${souEu ? '<span class="text-[9px] bg-yellow-500 text-black px-1 rounded font-black">VOCÊ</span>' : ''}</p>
+              <p class="text-xs font-bold text-white">${al.nome} ${souEu ? '<span class="text-[9px] bg-yellow-500 text-black px-1 rounded font-black ml-1">VOCÊ</span>' : ''}</p>
               <p class="text-[10px] text-neutral-400">${al.instagram}</p>
             </div>
           </div>
@@ -447,8 +544,16 @@
       l.innerHTML = '';
       alunos.forEach(a => {
         const item = document.createElement('div');
-        item.className = "flex justify-between p-1.5 bg-neutral-950 rounded border border-neutral-900";
-        item.innerHTML = `<span>${a.nome} (${a.whatsapp || 'sem whats'})</span><span class="text-yellow-400 font-bold">${a.pontos || 0} pts</span>`;
+        item.className = "flex justify-between items-center p-2 bg-neutral-950 rounded border border-neutral-900";
+        item.innerHTML = `
+          <div class="flex items-center gap-2">
+            <div class="w-6 h-6 rounded-full overflow-hidden bg-neutral-800 flex items-center justify-center text-[9px] text-yellow-400">
+              ${a.foto ? `<img src="${a.foto}" class="w-full h-full object-cover">` : a.nome.substring(0, 2).toUpperCase()}
+            </div>
+            <span>${a.nome}</span>
+          </div>
+          <span class="text-yellow-400 font-bold">${a.pontos || 0} pts</span>
+        `;
         l.appendChild(item);
       });
     }
