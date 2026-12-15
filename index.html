@@ -3,751 +3,486 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Arena Studio LV | Comunidade Oficial de Treinos</title>
-  
-  <!-- Tailwind CSS CDN -->
+  <title>Arena Studio LV</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            gold: {
-              300: '#FDE047',
-              400: '#FACC15',
-              500: '#EAB308',
-              600: '#CA8A04',
-              metallic: '#D4AF37',
-              dark: '#996515'
-            }
-          }
-        }
-      }
-    }
-  </script>
-  
   <style>
     ::-webkit-scrollbar { display: none; }
-    * { -ms-overflow-style: none; scrollbar-width: none; -webkit-tap-highlight-color: transparent; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    .gold-gradient {
-      background: linear-gradient(135deg, #FACC15 0%, #D4AF37 50%, #996515 100%);
-    }
-    .gold-border {
-      border-color: rgba(212, 175, 55, 0.35);
-    }
+    * { -webkit-tap-highlight-color: transparent; }
+    .gold-grad { background: linear-gradient(135deg, #FACC15 0%, #D4AF37 50%, #996515 100%); }
+    .gold-border { border-color: rgba(212, 175, 55, 0.35); }
   </style>
 </head>
-<body class="bg-black text-white min-h-screen flex justify-center selection:bg-gold-500 selection:text-black">
+<body class="bg-black text-white min-h-screen flex justify-center selection:bg-yellow-500 selection:text-black">
 
-  <!-- Container Mobile PWA -->
-  <div class="w-full max-w-md min-h-screen bg-neutral-950 border-x border-neutral-900 flex flex-col pb-24 relative shadow-2xl">
-
+  <div class="w-full max-w-md min-h-screen bg-neutral-950 flex flex-col pb-24 relative border-x border-neutral-900 shadow-2xl">
+    
     <!-- CABEÇALHO -->
-    <header class="sticky top-0 z-40 bg-neutral-950/95 backdrop-blur-md border-b gold-border px-4 py-3.5 flex justify-between items-center shadow-lg">
-      <div class="flex items-center gap-2.5">
-        <div class="w-8 h-8 rounded-lg gold-gradient p-[1px] flex items-center justify-center shadow-md shadow-gold-500/20">
-          <div class="w-full h-full bg-neutral-950 rounded-[7px] flex items-center justify-center font-black text-xs text-gold-400">LV</div>
+    <header class="sticky top-0 z-40 bg-neutral-950/95 backdrop-blur border-b gold-border px-4 py-3 flex justify-between items-center">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-lg gold-grad p-[1px] flex items-center justify-center">
+          <div class="w-full h-full bg-neutral-950 rounded-[7px] flex items-center justify-center font-black text-xs text-yellow-400">LV</div>
         </div>
         <div>
-          <span class="text-[9px] font-black uppercase tracking-widest text-gold-400">Studio LV</span>
-          <h1 class="text-base font-black uppercase tracking-wider text-white">Arena LV</h1>
+          <span class="text-[9px] font-black uppercase tracking-wider text-yellow-400 block">Studio LV</span>
+          <h1 class="text-sm font-black uppercase text-white">Arena LV</h1>
         </div>
       </div>
-      
-      <div id="header-user-status" class="flex items-center gap-2 bg-neutral-900 border gold-border px-3 py-1.5 rounded-full shadow-inner">
-        <i data-lucide="flame" class="w-4 h-4 text-gold-400 fill-gold-400 animate-pulse"></i>
-        <span id="header-streak-text" class="text-xs font-black text-gold-300">0 DIAS</span>
+      <div class="flex items-center gap-1.5 bg-neutral-900 border gold-border px-2.5 py-1 rounded-full">
+        <i data-lucide="flame" class="w-3.5 h-3.5 text-yellow-400 fill-yellow-400"></i>
+        <span id="txt-streak" class="text-xs font-black text-yellow-400">0d</span>
       </div>
     </header>
 
-    <!-- CADASTRO OBRIGATÓRIO (SE PRIMEIRO ACESSO) -->
-    <div id="modal-cadastro" class="fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex items-center justify-center p-4 hidden">
-      <div class="w-full max-w-sm bg-neutral-900 border gold-border rounded-3xl p-6 space-y-4 shadow-2xl">
-        <div class="text-center space-y-1">
-          <div class="w-12 h-12 mx-auto rounded-2xl gold-gradient p-[2px] flex items-center justify-center mb-2">
-            <div class="w-full h-full bg-neutral-950 rounded-[14px] flex items-center justify-center font-black text-gold-400 text-lg">LV</div>
-          </div>
-          <h2 class="text-lg font-black text-white uppercase tracking-wide">Entre na Arena LV</h2>
-          <p class="text-xs text-neutral-400">Cadastre-se para registrar treinos e pontuar no ranking oficial.</p>
+    <!-- MODAL DE CADASTRO (PRIMEIRO ACESSO) -->
+    <div id="modal-cadastro" class="fixed inset-0 z-50 bg-black/95 p-5 flex items-center justify-center hidden">
+      <div class="w-full bg-neutral-900 border gold-border rounded-2xl p-5 space-y-4">
+        <div class="text-center">
+          <h2 class="text-base font-black uppercase text-white">Entrar na Arena LV</h2>
+          <p class="text-xs text-neutral-400">Informe seus dados para pontuar no ranking oficial.</p>
         </div>
-
-        <form id="form-cadastro" onsubmit="realizarCadastro(event)" class="space-y-3.5">
-          <div>
-            <label class="text-[10px] font-black uppercase text-gold-400 block mb-1">Seu Nome Completo</label>
-            <input type="text" id="cad-nome" required placeholder="Ex: Lucas Silva" class="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-gold-500">
-          </div>
-          <div>
-            <label class="text-[10px] font-black uppercase text-gold-400 block mb-1">Seu Instagram</label>
-            <input type="text" id="cad-instagram" required placeholder="@seu.perfil" class="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-gold-500">
-          </div>
-          <div>
-            <label class="text-[10px] font-black uppercase text-gold-400 block mb-1">WhatsApp</label>
-            <input type="tel" id="cad-whatsapp" required placeholder="(00) 00000-0000" class="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-gold-500">
-          </div>
-          <div>
-            <label class="text-[10px] font-black uppercase text-gold-400 block mb-1">Objetivo no Studio LV</label>
-            <select id="cad-objetivo" class="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-3.5 py-2.5 text-xs text-white">
-              <option value="Alívio de Dores & Coluna">Alívio de Dores & Coluna</option>
-              <option value="Ganho de Força & Massa">Ganho de Força & Massa</option>
-              <option value="Emagrecimento & Condicionamento">Emagrecimento & Condicionamento</option>
-            </select>
-          </div>
-          <button type="submit" class="w-full py-3.5 rounded-xl gold-gradient text-neutral-950 font-black text-xs uppercase tracking-wider">
-            Entrar na Arena
-          </button>
+        <form onsubmit="cadastrarUsuario(event)" class="space-y-3">
+          <input type="text" id="cad-nome" required placeholder="Seu Nome Completo" class="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-3 py-2 text-xs text-white">
+          <input type="text" id="cad-insta" required placeholder="Seu Instagram (@usuario)" class="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-3 py-2 text-xs text-white">
+          <input type="tel" id="cad-whats" required placeholder="WhatsApp (com DDD)" class="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-3 py-2 text-xs text-white">
+          <button type="submit" class="w-full py-3 rounded-xl gold-grad text-black font-black text-xs uppercase">Começar Agora</button>
         </form>
       </div>
     </div>
 
-    <!-- ==================== ABA 1: FEED ==================== -->
-    <section id="view-feed" class="flex-1 p-4 space-y-4">
-      <!-- Mural de Avisos de Atividades em Grupo postadas pelo ADM -->
-      <div id="feed-atividades-destaque" class="space-y-2"></div>
-
-      <!-- Feed Container -->
-      <div id="posts-container" class="space-y-4">
-        <div id="feed-empty-state" class="p-8 text-center bg-neutral-900/60 border border-neutral-800 rounded-2xl space-y-3">
-          <div class="w-12 h-12 mx-auto rounded-full bg-neutral-800 border gold-border flex items-center justify-center text-gold-400">
-            <i data-lucide="dumbbell" class="w-6 h-6"></i>
-          </div>
-          <div>
-            <h3 class="text-sm font-bold text-white">Nenhum treino publicado hoje</h3>
-            <p class="text-xs text-neutral-400 mt-1">Seja o primeiro a postar sua foto de treino aqui na Arena LV!</p>
-          </div>
-          <button onclick="abrirModalCheckin()" class="inline-flex items-center gap-2 px-4 py-2 bg-neutral-800 border gold-border text-gold-400 text-xs font-bold rounded-xl">
-            <i data-lucide="camera" class="w-4 h-4"></i> Postar Treino
-          </button>
-        </div>
+    <!-- ABA 1: FEED -->
+    <main id="tab-feed" class="p-4 space-y-4 flex-1">
+      <div id="feed-lista-atividades" class="space-y-2"></div>
+      <div id="feed-posts" class="space-y-4"></div>
+      <div id="feed-vazio" class="p-8 text-center bg-neutral-900 border border-neutral-800 rounded-2xl space-y-2 hidden">
+        <i data-lucide="camera" class="w-8 h-8 text-neutral-500 mx-auto"></i>
+        <p class="text-xs text-neutral-300 font-bold">Nenhum treino postado ainda.</p>
+        <button onclick="abrirCheckin()" class="px-4 py-2 bg-neutral-800 border gold-border text-yellow-400 text-xs rounded-xl font-bold">Postar Primeiro Treino</button>
       </div>
-    </section>
+    </main>
 
-    <!-- ==================== ABA 2: RANKING ==================== -->
-    <section id="view-ranking" class="flex-1 p-4 space-y-4 hidden">
-      <div class="flex justify-between items-center mb-1">
-        <div>
-          <h2 class="text-sm font-black uppercase text-white flex items-center gap-1.5">
-            <i data-lucide="trophy" class="w-4 h-4 text-gold-400"></i> Pódio da Comunidade
-          </h2>
-          <p class="text-[11px] text-neutral-400">Alunos com maior pontuação</p>
-        </div>
-      </div>
-      <div id="ranking-list" class="space-y-2.5"></div>
-    </section>
+    <!-- ABA 2: RANKING -->
+    <main id="tab-ranking" class="p-4 space-y-3 flex-1 hidden">
+      <h2 class="text-sm font-black uppercase flex items-center gap-1.5 text-white">
+        <i data-lucide="trophy" class="w-4 h-4 text-yellow-400"></i> Pódio da Arena LV
+      </h2>
+      <div id="lista-ranking" class="space-y-2"></div>
+    </main>
 
-    <!-- ==================== ABA 3: PERFIL ==================== -->
-    <section id="view-perfil" class="flex-1 p-4 space-y-4 hidden">
-      <div class="bg-neutral-900 border gold-border p-4 rounded-2xl flex items-center gap-4">
-        <div class="w-14 h-14 rounded-full gold-gradient p-[2px] flex items-center justify-center">
-          <div id="user-avatar-initials" class="w-full h-full bg-neutral-950 rounded-full flex items-center justify-center font-black text-gold-400 text-lg">LV</div>
+    <!-- ABA 3: PERFIL -->
+    <main id="tab-perfil" class="p-4 space-y-4 flex-1 hidden">
+      <div class="bg-neutral-900 border gold-border p-4 rounded-2xl flex items-center gap-3">
+        <div class="w-12 h-12 rounded-full gold-grad p-[2px] flex items-center justify-center">
+          <div id="perfil-avatar" class="w-full h-full bg-neutral-950 rounded-full flex items-center justify-center text-xs font-black text-yellow-400">LV</div>
         </div>
         <div>
-          <h2 id="perfil-nome" class="text-sm font-black text-white">Carregando...</h2>
-          <p id="perfil-instagram" class="text-xs text-gold-400">@aluno</p>
-          <span id="perfil-objetivo" class="inline-block mt-1 bg-neutral-800 text-neutral-300 text-[10px] font-bold px-2 py-0.5 rounded">Studio LV</span>
+          <h3 id="perfil-nome" class="text-sm font-bold text-white">Aluno</h3>
+          <p id="perfil-insta" class="text-xs text-yellow-400">@instagram</p>
         </div>
       </div>
-
       <div class="grid grid-cols-2 gap-3">
-        <div class="bg-neutral-900 border border-neutral-800 p-3.5 rounded-2xl text-center">
-          <span class="text-[10px] font-black uppercase text-neutral-400">Seus Pontos</span>
-          <p id="perfil-pontos" class="text-2xl font-black text-gold-400 mt-0.5">0</p>
+        <div class="bg-neutral-900 border border-neutral-800 p-3 rounded-xl text-center">
+          <span class="text-[10px] text-neutral-400 uppercase font-black">Pontuação</span>
+          <p id="perfil-pts" class="text-2xl font-black text-yellow-400 mt-1">0</p>
         </div>
-        <div class="bg-neutral-900 border border-neutral-800 p-3.5 rounded-2xl text-center">
-          <span class="text-[10px] font-black uppercase text-neutral-400">Sequência</span>
-          <p id="perfil-streak-val" class="text-2xl font-black text-white mt-0.5">0</p>
+        <div class="bg-neutral-900 border border-neutral-800 p-3 rounded-xl text-center">
+          <span class="text-[10px] text-neutral-400 uppercase font-black">Sequência</span>
+          <p id="perfil-streak" class="text-2xl font-black text-white mt-1">0</p>
         </div>
       </div>
+      <button onclick="fazerLogout()" class="w-full py-2.5 rounded-xl border border-neutral-800 text-xs text-neutral-400 hover:text-red-400">Sair da Conta</button>
+    </main>
 
-      <button onclick="fazerLogout()" class="w-full py-2.5 rounded-xl border border-neutral-800 text-neutral-400 text-xs font-bold hover:text-red-400">
-        Trocar de Usuário / Sair
-      </button>
-    </section>
-
-    <!-- ==================== ABA 4: ADMIN (GERENCIADOR AO VIVO) ==================== -->
-    <section id="view-admin" class="flex-1 p-4 space-y-4 hidden">
-      <!-- BLOQUEIO POR SENHA (SE NÃO AUTENTICADO) -->
-      <div id="admin-lock-screen" class="bg-neutral-900 border gold-border p-5 rounded-2xl text-center space-y-3">
-        <i data-lucide="lock" class="w-8 h-8 text-gold-400 mx-auto"></i>
-        <h3 class="text-sm font-black uppercase text-white">Acesso Restrito ao Gestor</h3>
-        <p class="text-xs text-neutral-400">Digite sua senha de administrador para gerenciar atividades e pontuações.</p>
-        <div class="flex gap-2">
-          <input type="password" id="admin-pass-input" placeholder="Senha do Admin..." class="flex-1 bg-neutral-950 border border-neutral-800 rounded-xl px-3 py-2 text-xs text-white">
-          <button onclick="autenticarAdmin()" class="bg-gold-500 text-neutral-950 font-bold px-4 py-2 rounded-xl text-xs">Entrar</button>
-        </div>
-        <p class="text-[10px] text-neutral-500">Dica: A senha padrão é <b>studiolv123</b> (você pode alterá-la)</p>
+    <!-- ABA 4: GESTOR (ADMIN) -->
+    <main id="tab-admin" class="p-4 space-y-4 flex-1 hidden">
+      <!-- Login Admin -->
+      <div id="admin-login" class="bg-neutral-900 border gold-border p-5 rounded-2xl text-center space-y-3">
+        <i data-lucide="lock" class="w-7 h-7 text-yellow-400 mx-auto"></i>
+        <h3 class="text-xs font-black uppercase text-white">Acesso do Professor / Gestor</h3>
+        <input type="password" id="admin-senha" placeholder="Senha do Administrador" class="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-3 py-2 text-xs text-center text-white">
+        <button onclick="entrarAdmin()" class="w-full py-2 bg-yellow-500 text-black font-black text-xs uppercase rounded-xl">Entrar no Painel</button>
+        <p class="text-[10px] text-neutral-500">Senha padrão: <b>123</b></p>
       </div>
 
-      <!-- PAINEL GERENCIADOR (LIBERADO APÓS SENHA) -->
-      <div id="admin-dashboard" class="space-y-4 hidden">
-        <!-- 1. GERENCIAR ATIVIDADES E PONTOS -->
+      <!-- Painel Liberado -->
+      <div id="admin-painel" class="space-y-4 hidden">
         <div class="bg-neutral-900 border gold-border p-4 rounded-2xl space-y-3">
-          <div class="flex justify-between items-center">
-            <div>
-              <h3 class="text-xs font-black uppercase text-gold-400 flex items-center gap-1.5">
-                <i data-lucide="plus-circle" class="w-4 h-4"></i> Criar Nova Atividade ou Aulão
-              </h3>
-              <p class="text-[10px] text-neutral-400">Ela aparecerá no check-in dos alunos com a pontuação que você definir.</p>
-            </div>
-          </div>
-
-          <form onsubmit="adicionarAtividade(event)" class="space-y-2.5">
-            <div>
-              <label class="text-[10px] font-bold text-neutral-400 block mb-1">Nome da Atividade ou Evento:</label>
-              <input type="text" id="nova-atv-nome" required placeholder="Ex: Aulão Especial de Mobilidade" class="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-3 py-2 text-xs text-white">
-            </div>
-            <div class="grid grid-cols-2 gap-2">
-              <div>
-                <label class="text-[10px] font-bold text-neutral-400 block mb-1">Pontos que Vale:</label>
-                <input type="number" id="nova-atv-pontos" required placeholder="Ex: 30" class="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-3 py-2 text-xs text-white">
-              </div>
-              <div>
-                <label class="text-[10px] font-bold text-neutral-400 block mb-1">Tipo:</label>
-                <select id="nova-atv-tipo" class="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-2 py-2 text-xs text-white">
-                  <option value="diario">Rotina Diária</option>
-                  <option value="grupo">Aulão / Evento em Grupo</option>
-                </select>
-              </div>
-            </div>
-            <button type="submit" class="w-full py-2.5 bg-gold-500 hover:bg-gold-400 text-neutral-950 font-black text-xs uppercase rounded-xl transition">
-              + Cadastrar Atividade no Sistema
-            </button>
+          <h3 class="text-xs font-black uppercase text-yellow-400 flex items-center gap-1.5">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i> Criar Nova Atividade / Aulão
+          </h3>
+          <form onsubmit="adicionarAtividade(event)" class="space-y-2">
+            <input type="text" id="atv-nome" required placeholder="Nome da Atividade (Ex: Aulão de Sábado)" class="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-3 py-2 text-xs text-white">
+            <input type="number" id="atv-pontos" required placeholder="Valor em Pontos (Ex: 30)" class="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-3 py-2 text-xs text-white">
+            <button type="submit" class="w-full py-2.5 gold-grad text-black font-black text-xs uppercase rounded-xl">+ Salvar Atividade</button>
           </form>
 
-          <!-- LISTA DE ATIVIDADES ATIVAS COM BOTÃO DE EXCLUIR -->
           <div class="border-t border-neutral-800 pt-3">
-            <h4 class="text-[11px] font-black uppercase text-white mb-2">Atividades Ativas no Momento:</h4>
-            <div id="admin-lista-atividades" class="space-y-1.5"></div>
+            <h4 class="text-[10px] font-black uppercase text-neutral-400 mb-2">Atividades Cadastradas:</h4>
+            <div id="admin-atividades-lista" class="space-y-1.5"></div>
           </div>
         </div>
 
-        <!-- 2. GERADOR DE LINK WHATSAPP -->
-        <div class="bg-neutral-900 border border-neutral-800 p-4 rounded-2xl space-y-3">
-          <h3 class="text-xs font-black uppercase text-white flex items-center gap-1.5">
-            <i data-lucide="share-2" class="w-4 h-4 text-emerald-400"></i> Disparar Link nos Grupos
-          </h3>
-          <button onclick="copiarLinkConviteWhatsApp()" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs uppercase rounded-xl flex items-center justify-center gap-2">
-            <i data-lucide="message-circle" class="w-4 h-4"></i> Copiar Mensagem de Boas-Vindas
-          </button>
-        </div>
+        <button onclick="compartilharWhatsApp()" class="w-full py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs uppercase rounded-xl flex items-center justify-center gap-2">
+          <i data-lucide="share-2" class="w-4 h-4"></i> Copiar Mensagem de Convite
+        </button>
 
-        <!-- 3. LISTA DE ALUNOS -->
-        <div class="bg-neutral-900 border border-neutral-800 p-4 rounded-2xl space-y-2">
-          <div class="flex justify-between items-center">
-            <h3 class="text-xs font-black uppercase text-white">Alunos Cadastrados</h3>
-            <span id="admin-total-alunos" class="text-xs font-bold text-gold-400">0</span>
-          </div>
-          <div id="admin-lista-alunos" class="space-y-1.5 max-h-48 overflow-y-auto"></div>
+        <div class="bg-neutral-900 border border-neutral-800 p-4 rounded-2xl">
+          <h4 class="text-xs font-black uppercase text-white mb-2">Alunos Cadastrados (<span id="total-alunos">0</span>)</h4>
+          <div id="admin-alunos-lista" class="space-y-1 max-h-40 overflow-y-auto text-xs"></div>
         </div>
       </div>
-    </section>
+    </main>
 
-    <!-- ==================== MODAL DE CHECK-IN DO ALUNO ==================== -->
-    <div id="modal-checkin" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
-      <div class="w-full max-w-md bg-neutral-900 border-t sm:border gold-border rounded-t-3xl sm:rounded-3xl p-5 space-y-4 shadow-2xl">
-        <div class="flex justify-between items-center pb-2 border-b border-neutral-800">
-          <div class="flex items-center gap-2">
-            <i data-lucide="camera" class="w-5 h-5 text-gold-400"></i>
-            <h3 class="text-sm font-black uppercase text-white">Comprovar Treino Studio LV</h3>
-          </div>
-          <button onclick="fecharModalCheckin()" class="p-1 rounded-full bg-neutral-800 text-neutral-400">
-            <i data-lucide="x" class="w-4 h-4"></i>
-          </button>
+    <!-- MODAL DE CHECK-IN (POSTAR FOTO) -->
+    <div id="modal-checkin" class="fixed inset-0 z-50 bg-black/90 p-4 flex items-end sm:items-center justify-center hidden">
+      <div class="w-full max-w-sm bg-neutral-900 border gold-border rounded-2xl p-4 space-y-3">
+        <div class="flex justify-between items-center border-b border-neutral-800 pb-2">
+          <h3 class="text-xs font-black uppercase text-white">Comprovar Treino</h3>
+          <button onclick="fecharCheckin()" class="text-neutral-400 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
         </div>
-
-        <form id="form-checkin" onsubmit="publicarTreino(event)" class="space-y-3.5">
-          <div class="relative w-full aspect-video bg-neutral-950 rounded-2xl border-2 border-dashed border-neutral-800 flex flex-col items-center justify-center overflow-hidden cursor-pointer">
-            <input type="file" id="input-foto" accept="image/*" class="absolute inset-0 opacity-0 cursor-pointer z-10" onchange="previewImagem(event)" required>
+        <form onsubmit="salvarTreino(event)" class="space-y-3">
+          <div class="relative w-full aspect-video bg-neutral-950 border border-neutral-800 rounded-xl flex items-center justify-center overflow-hidden cursor-pointer">
+            <input type="file" id="input-foto" accept="image/*" required onchange="carregarFoto(event)" class="absolute inset-0 opacity-0 z-10 cursor-pointer">
             <img id="preview-foto" class="absolute inset-0 w-full h-full object-cover hidden">
-            <div id="placeholder-foto" class="text-center p-4">
-              <i data-lucide="image-plus" class="w-8 h-8 mx-auto text-neutral-500 mb-1"></i>
-              <p class="text-xs font-bold text-neutral-300">Tirar foto ou escolher da galeria</p>
+            <div id="ph-foto" class="text-center">
+              <i data-lucide="camera" class="w-6 h-6 text-neutral-500 mx-auto"></i>
+              <span class="text-[11px] text-neutral-400 block mt-1">Toque para adicionar foto</span>
             </div>
           </div>
-
-          <!-- SELECT ALIMENTADO AUTOMATICAMENTE PELO ADMIN -->
           <div>
-            <label class="text-[10px] font-black uppercase text-gold-400 block mb-1">Escolha a Atividade Realizada:</label>
-            <select id="input-modalidade-dinamica" class="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-3 py-2.5 text-xs text-white focus:border-gold-500"></select>
+            <label class="text-[10px] uppercase font-bold text-yellow-400 block mb-1">Selecione a Atividade:</label>
+            <select id="select-atividade" class="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-2.5 py-2 text-xs text-white"></select>
           </div>
-
-          <div>
-            <label class="text-[10px] font-black uppercase text-gold-400 block mb-1">Legenda / Como foi?</label>
-            <input type="text" id="input-legenda" required placeholder="Ex: Lombar blindada no aulão de hoje!" class="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-3 py-2 text-xs text-white">
-          </div>
-
-          <button type="submit" class="w-full py-3.5 rounded-xl gold-gradient text-neutral-950 font-black text-xs uppercase">
-            Publicar Treino e Somar Pontos
-          </button>
+          <input type="text" id="input-legenda" required placeholder="Como foi o treino de hoje?" class="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-3 py-2 text-xs text-white">
+          <button type="submit" class="w-full py-3 gold-grad text-black font-black text-xs uppercase rounded-xl">Publicar e Ganhar Pontos</button>
         </form>
       </div>
     </div>
 
-    <!-- ==================== BARRA DE NAVEGAÇÃO ==================== -->
-    <nav class="fixed bottom-0 z-40 w-full max-w-md bg-neutral-950/95 backdrop-blur-md border-t gold-border px-3 py-2 flex justify-around items-center">
-      <button onclick="trocarAba('feed')" id="nav-feed" class="flex flex-col items-center gap-1 text-gold-400">
+    <!-- NAVEGAÇÃO INFERIOR -->
+    <nav class="fixed bottom-0 z-40 w-full max-w-md bg-neutral-950/95 backdrop-blur border-t gold-border px-4 py-2 flex justify-around items-center">
+      <button onclick="mudarAba('feed')" id="btn-feed" class="flex flex-col items-center gap-1 text-yellow-400">
         <i data-lucide="layout-grid" class="w-5 h-5"></i>
         <span class="text-[10px] font-bold">Feed</span>
       </button>
-
-      <button onclick="trocarAba('ranking')" id="nav-ranking" class="flex flex-col items-center gap-1 text-neutral-500 hover:text-neutral-300">
+      <button onclick="mudarAba('ranking')" id="btn-ranking" class="flex flex-col items-center gap-1 text-neutral-500">
         <i data-lucide="trophy" class="w-5 h-5"></i>
         <span class="text-[10px] font-bold">Pódio</span>
       </button>
-
-      <button onclick="abrirModalCheckin()" class="-mt-5 gold-gradient text-neutral-950 p-3.5 rounded-full shadow-lg shadow-gold-500/30">
-        <i data-lucide="plus" class="w-6 h-6 stroke-[3]"></i>
+      <button onclick="abrirCheckin()" class="-mt-5 gold-grad text-black p-3.5 rounded-full shadow-lg shadow-yellow-500/20">
+        <i data-lucide="plus" class="w-5 h-5 stroke-[3]"></i>
       </button>
-
-      <button onclick="trocarAba('perfil')" id="nav-perfil" class="flex flex-col items-center gap-1 text-neutral-500 hover:text-neutral-300">
+      <button onclick="mudarAba('perfil')" id="btn-perfil" class="flex flex-col items-center gap-1 text-neutral-500">
         <i data-lucide="user" class="w-5 h-5"></i>
         <span class="text-[10px] font-bold">Perfil</span>
       </button>
-
-      <button onclick="trocarAba('admin')" id="nav-admin" class="flex flex-col items-center gap-1 text-neutral-500 hover:text-neutral-300">
+      <button onclick="mudarAba('admin')" id="btn-admin" class="flex flex-col items-center gap-1 text-neutral-500">
         <i data-lucide="shield" class="w-5 h-5"></i>
         <span class="text-[10px] font-bold">Gestor</span>
       </button>
     </nav>
   </div>
 
-  <!-- SCRIPT COMPLETO COM TODAS AS FUNÇÕES -->
   <script>
-    lucide.createIcons();
-
-    const SENHA_MESTRA_ADMIN = "studiolv123";
-
-    // Atividades Padrão (Você pode adicionar/excluir no painel sem mexer em código)
-    const atividadesPadrao = [
-      { id: '1', nome: 'Musculação Terapêutica', pontos: 20, tipo: 'diario' },
-      { id: '2', nome: 'Mobilidade & Lombar', pontos: 20, tipo: 'diario' },
-      { id: '3', nome: 'Aulão Coletivo LV de Sábado', pontos: 35, tipo: 'grupo' },
-      { id: '4', nome: 'Caminhada ou Corrida Livre', pontos: 10, tipo: 'diario' }
+    const SENHA_ADMIN = "123";
+    const ATIVIDADES_INICIAIS = [
+      { id: '1', nome: 'Treino Musculação Studio LV', pontos: 20 },
+      { id: '2', nome: 'Mobilidade & Coluna Blindada', pontos: 20 },
+      { id: '3', nome: 'Aulão Coletivo Especial', pontos: 35 }
     ];
 
-    let atividades = JSON.parse(localStorage.getItem('arena_lv_atividades')) || atividadesPadrao;
-    let currentUser = JSON.parse(localStorage.getItem('arena_lv_current_user')) || null;
-    let posts = JSON.parse(localStorage.getItem('arena_lv_posts')) || [];
-    let alunos = JSON.parse(localStorage.getItem('arena_lv_alunos')) || [];
-    let isAdminLogado = false;
+    let usuarioAtual = JSON.parse(localStorage.getItem('alv_usuario')) || null;
+    let alunos = JSON.parse(localStorage.getItem('alv_alunos')) || [];
+    let posts = JSON.parse(localStorage.getItem('alv_posts')) || [];
+    let atividades = JSON.parse(localStorage.getItem('alv_atividades')) || ATIVIDADES_INICIAIS;
+    let fotoBase64 = null;
 
-    window.addEventListener('DOMContentLoaded', () => {
-      if (!currentUser) {
+    window.onload = () => {
+      lucide.createIcons();
+      if (!usuarioAtual) {
         document.getElementById('modal-cadastro').classList.remove('hidden');
       } else {
-        atualizarInterfaceUsuario();
+        atualizarDadosUsuario();
       }
-      atualizarSelectAtividades();
-      renderizarBannersAtividades();
+      renderizarAtividades();
       renderizarFeed();
       renderizarRanking();
-    });
+    };
 
-    // 1. GERENCIADOR DE ATIVIDADES AO VIVO
-    function atualizarSelectAtividades() {
-      const select = document.getElementById('input-modalidade-dinamica');
+    function cadastrarUsuario(e) {
+      e.preventDefault();
+      const novo = {
+        id: 'user_' + Date.now(),
+        nome: document.getElementById('cad-nome').value.trim(),
+        instagram: document.getElementById('cad-insta').value.trim(),
+        whatsapp: document.getElementById('cad-whats').value.trim(),
+        pontos: 0,
+        streak: 0
+      };
+      usuarioAtual = novo;
+      alunos.push(novo);
+      localStorage.setItem('alv_usuario', JSON.stringify(usuarioAtual));
+      localStorage.setItem('alv_alunos', JSON.stringify(alunos));
+      document.getElementById('modal-cadastro').classList.add('hidden');
+      atualizarDadosUsuario();
+      renderizarRanking();
+    }
+
+    function atualizarDadosUsuario() {
+      if (!usuarioAtual) return;
+      document.getElementById('txt-streak').innerText = `${usuarioAtual.streak || 0}d`;
+      document.getElementById('perfil-nome').innerText = usuarioAtual.nome;
+      document.getElementById('perfil-insta').innerText = usuarioAtual.instagram;
+      document.getElementById('perfil-pts').innerText = usuarioAtual.pontos || 0;
+      document.getElementById('perfil-streak').innerText = usuarioAtual.streak || 0;
+      document.getElementById('perfil-avatar').innerText = usuarioAtual.nome.substring(0, 2).toUpperCase();
+    }
+
+    function renderizarAtividades() {
+      const banner = document.getElementById('feed-lista-atividades');
+      const select = document.getElementById('select-atividade');
+      const listaAdmin = document.getElementById('admin-atividades-lista');
+
+      banner.innerHTML = '';
       select.innerHTML = '';
+      if (listaAdmin) listaAdmin.innerHTML = '';
+
       atividades.forEach(atv => {
+        // Banner no topo do Feed
+        const b = document.createElement('div');
+        b.className = "p-2.5 rounded-xl bg-neutral-900 border gold-border flex justify-between items-center";
+        b.innerHTML = `<span class="text-xs font-bold text-white">${atv.nome}</span><span class="text-xs font-black text-yellow-400 bg-yellow-500/10 px-2 py-0.5 rounded border gold-border">+${atv.pontos} pts</span>`;
+        banner.appendChild(b);
+
+        // Opção no Checkin
         const opt = document.createElement('option');
         opt.value = atv.id;
         opt.innerText = `${atv.nome} (+${atv.pontos} pts)`;
         select.appendChild(opt);
-      });
-    }
 
-    function renderizarBannersAtividades() {
-      const container = document.getElementById('feed-atividades-destaque');
-      container.innerHTML = '';
-      const aulasGrupo = atividades.filter(a => a.tipo === 'grupo');
-
-      aulasGrupo.forEach(aula => {
-        const div = document.createElement('div');
-        div.className = "p-3 rounded-xl bg-gradient-to-r from-gold-500/20 via-neutral-900 to-neutral-900 border gold-border flex items-center justify-between";
-        div.innerHTML = `
-          <div>
-            <span class="text-[9px] font-black uppercase text-gold-400">🔥 Atividade Especial em Grupo</span>
-            <p class="text-xs font-black text-white">${aula.nome}</p>
-          </div>
-          <span class="bg-gold-500 text-neutral-950 font-black text-xs px-2.5 py-1 rounded-lg">+${aula.pontos} pts</span>
-        `;
-        container.appendChild(div);
+        // Lista dentro do Admin
+        if (listaAdmin) {
+          const item = document.createElement('div');
+          item.className = "flex justify-between items-center p-2 rounded bg-neutral-950 border border-neutral-800 text-xs";
+          item.innerHTML = `<span>${atv.nome} <b class="text-yellow-400">(+${atv.pontos} pts)</b></span><button onclick="removerAtividade('${atv.id}')" class="text-red-400 font-bold px-2">Excluir</button>`;
+          listaAdmin.appendChild(item);
+        }
       });
+      lucide.createIcons();
     }
 
     function adicionarAtividade(e) {
       e.preventDefault();
-      const nome = document.getElementById('nova-atv-nome').value.trim();
-      const pontos = parseInt(document.getElementById('nova-atv-pontos').value);
-      const tipo = document.getElementById('nova-atv-tipo').value;
-
-      const nova = { id: 'atv_' + Date.now(), nome, pontos, tipo };
-      atividades.push(nova);
-      localStorage.setItem('arena_lv_atividades', JSON.stringify(atividades));
-
-      document.getElementById('nova-atv-nome').value = '';
-      document.getElementById('nova-atv-pontos').value = '';
-
-      atualizarSelectAtividades();
-      renderizarBannersAtividades();
-      renderizarListaAtividadesAdmin();
-      alert(`Atividade "${nome}" criada com sucesso valendo +${pontos} pontos!`);
+      const nome = document.getElementById('atv-nome').value.trim();
+      const pontos = parseInt(document.getElementById('atv-pontos').value);
+      atividades.push({ id: 'atv_' + Date.now(), nome, pontos });
+      localStorage.setItem('alv_atividades', JSON.stringify(atividades));
+      document.getElementById('atv-nome').value = '';
+      document.getElementById('atv-pontos').value = '';
+      renderizarAtividades();
+      alert('Atividade criada com sucesso!');
     }
 
-    function excluirAtividade(id) {
-      if (confirm('Tem certeza que deseja excluir esta atividade?')) {
+    function removerAtividade(id) {
+      if (confirm('Deseja excluir esta atividade?')) {
         atividades = atividades.filter(a => a.id !== id);
-        localStorage.setItem('arena_lv_atividades', JSON.stringify(atividades));
-        atualizarSelectAtividades();
-        renderizarBannersAtividades();
-        renderizarListaAtividadesAdmin();
+        localStorage.setItem('alv_atividades', JSON.stringify(atividades));
+        renderizarAtividades();
       }
     }
 
-    function renderizarListaAtividadesAdmin() {
-      const list = document.getElementById('admin-lista-atividades');
-      list.innerHTML = '';
-      atividades.forEach(a => {
-        const row = document.createElement('div');
-        row.className = "flex items-center justify-between p-2 rounded bg-neutral-950 border border-neutral-800 text-xs";
-        row.innerHTML = `
-          <div>
-            <span class="font-bold text-white">${a.nome}</span>
-            <span class="text-gold-400 font-bold ml-1">(+${a.pontos} pts)</span>
-            <span class="text-[9px] text-neutral-500 block uppercase">${a.tipo === 'grupo' ? 'Evento em Grupo' : 'Rotina'}</span>
-          </div>
-          <button onclick="excluirAtividade('${a.id}')" class="text-red-400 hover:text-red-300 text-xs px-2 py-1">Excluir</button>
-        `;
-        list.appendChild(row);
-      });
-    }
-
-    // 2. AUTENTICAÇÃO DO ADMIN
-    function autenticarAdmin() {
-      const pass = document.getElementById('admin-pass-input').value;
-      if (pass === SENHA_MESTRA_ADMIN) {
-        isAdminLogado = true;
-        document.getElementById('admin-lock-screen').classList.add('hidden');
-        document.getElementById('admin-dashboard').classList.remove('hidden');
-        renderizarListaAtividadesAdmin();
-        renderizarAlunosAdmin();
-      } else {
-        alert('Senha incorreta!');
-      }
-    }
-
-    function renderizarAlunosAdmin() {
-      document.getElementById('admin-total-alunos').innerText = `${alunos.length} alunos`;
-      const lista = document.getElementById('admin-lista-alunos');
-      lista.innerHTML = '';
-      alunos.forEach(al => {
-        const item = document.createElement('div');
-        item.className = "flex items-center justify-between p-2 rounded bg-neutral-950 text-xs border border-neutral-900";
-        item.innerHTML = `<span>${al.nome} (${al.whatsapp})</span><span class="text-gold-400 font-bold">${al.pontos || 0} pts</span>`;
-        lista.appendChild(item);
-      });
-    }
-
-    // 3. CHECK-IN COM PONTUAÇÃO DINÂMICA
-    let fotoTreinoBase64 = null;
-    function previewImagem(event) {
-      const file = event.target.files[0];
+    function carregarFoto(e) {
+      const file = e.target.files[0];
       if (file) {
         const reader = new FileReader();
-        reader.onload = e => {
-          fotoTreinoBase64 = e.target.result;
+        reader.onload = ev => {
+          fotoBase64 = ev.target.result;
           const img = document.getElementById('preview-foto');
-          img.src = fotoTreinoBase64;
+          img.src = fotoBase64;
           img.classList.remove('hidden');
-          document.getElementById('placeholder-foto').classList.add('hidden');
+          document.getElementById('ph-foto').classList.add('hidden');
         };
         reader.readAsDataURL(file);
       }
     }
 
-    function publicarTreino(e) {
+    function salvarTreino(e) {
       e.preventDefault();
-      if (!fotoTreinoBase64) return alert('Selecione uma foto!');
+      if (!fotoBase64) return alert('Selecione uma foto!');
 
-      const atvId = document.getElementById('input-modalidade-dinamica').value;
-      const atvObj = atividades.find(a => a.id === atvId) || { nome: 'Treino', pontos: 20 };
+      const atvId = document.getElementById('select-atividade').value;
+      const atv = atividades.find(a => a.id === atvId) || { nome: 'Treino', pontos: 20 };
       const legenda = document.getElementById('input-legenda').value;
 
-      // Soma os pontos configurados na atividade
-      currentUser.pontos = (currentUser.pontos || 0) + atvObj.pontos;
-      currentUser.streak =
-              currentUser.streak = (currentUser.streak || 0) + 1;
+      // Soma pontuação
+      usuarioAtual.pontos = (usuarioAtual.pontos || 0) + atv.pontos;
+      usuarioAtual.streak = (usuarioAtual.streak || 0) + 1;
 
-      // Atualiza na lista de alunos
-      const index = alunos.findIndex(a => a.id === currentUser.id);
-      if (index !== -1) {
-        alunos[index] = currentUser;
-      } else {
-        alunos.push(currentUser);
-      }
-      localStorage.setItem('arena_lv_alunos', JSON.stringify(alunos));
-      localStorage.setItem('arena_lv_current_user', JSON.stringify(currentUser));
+      // Salva no banco de alunos
+      const idx = alunos.findIndex(a => a.id === usuarioAtual.id);
+      if (idx !== -1) alunos[idx] = usuarioAtual;
+      else alunos.push(usuarioAtual);
+      localStorage.setItem('alv_alunos', JSON.stringify(alunos));
+      localStorage.setItem('alv_usuario', JSON.stringify(usuarioAtual));
 
-      // Salva o post no feed com a pontuação dinâmica
-      const novoPost = {
+      // Publica no Feed
+      posts.unshift({
         id: 'post_' + Date.now(),
-        userId: currentUser.id,
-        nome: currentUser.nome,
-        instagram: currentUser.instagram,
-        streak: currentUser.streak,
-        foto: fotoTreinoBase64,
-        modalidade: atvObj.nome,
-        pontosGanhos: atvObj.pontos,
+        nome: usuarioAtual.nome,
+        instagram: usuarioAtual.instagram,
+        foto: fotoBase64,
+        modalidade: atv.nome,
+        pontos: atv.pontos,
         legenda,
-        hora: 'Agora mesmo',
-        reacoes: { fogo: 1, braco: 0, palma: 0 }
-      };
+        reacoes
+                reacoes: { fogo: 1, braco: 0 }
+      });
+      localStorage.setItem('alv_posts', JSON.stringify(posts));
 
-      posts.unshift(novoPost);
-      localStorage.setItem('arena_lv_posts', JSON.stringify(posts));
-
-      // Limpa formulário
-      fotoTreinoBase64 = null;
-      document.getElementById('form-checkin').reset();
+      // Limpa campos
+      fotoBase64 = null;
+      document.getElementById('input-legenda').value = '';
       document.getElementById('preview-foto').classList.add('hidden');
-      document.getElementById('placeholder-foto').classList.remove('hidden');
+      document.getElementById('ph-foto').classList.remove('hidden');
 
-      fecharModalCheckin();
-      atualizarInterfaceUsuario();
+      fecharCheckin();
+      atualizarDadosUsuario();
       renderizarFeed();
       renderizarRanking();
-      trocarAba('feed');
-      alert(`Parabéns! Treino de "${atvObj.nome}" registrado com sucesso (+${atvObj.pontos} pontos)!`);
+      mudarAba('feed');
+      alert(`Treino registrado! +${atv.pontos} pontos adicionados!`);
     }
 
-    // 4. CADASTRO DE ALUNO
-    function realizarCadastro(e) {
-      e.preventDefault();
-      const nome = document.getElementById('cad-nome').value.trim();
-      const instagram = document.getElementById('cad-instagram').value.trim();
-      const whatsapp = document.getElementById('cad-whatsapp').value.trim();
-      const objetivo = document.getElementById('cad-objetivo').value;
-
-      const novoAluno = {
-        id: 'aluno_' + Date.now(),
-        nome,
-        instagram: instagram.startsWith('@') ? instagram : '@' + instagram,
-        whatsapp,
-        objetivo,
-        pontos: 0,
-        streak: 0,
-        dataCadastro: new Date().toLocaleDateString('pt-BR')
-      };
-
-      alunos.push(novoAluno);
-      localStorage.setItem('arena_lv_alunos', JSON.stringify(alunos));
-
-      currentUser = novoAluno;
-      localStorage.setItem('arena_lv_current_user', JSON.stringify(currentUser));
-
-      document.getElementById('modal-cadastro').classList.add('hidden');
-      atualizarInterfaceUsuario();
-      renderizarRanking();
-      alert(`Bem-vindo(a) à Arena LV, ${novoAluno.nome}!`);
-    }
-
-    function atualizarInterfaceUsuario() {
-      if (!currentUser) return;
-      document.getElementById('header-streak-text').innerText = `${currentUser.streak || 0} DIAS`;
-      document.getElementById('perfil-nome').innerText = currentUser.nome;
-      document.getElementById('perfil-instagram').innerText = currentUser.instagram;
-      document.getElementById('perfil-objetivo').innerText = currentUser.objetivo;
-      document.getElementById('perfil-pontos').innerText = currentUser.pontos || 0;
-      document.getElementById('perfil-streak-val').innerText = currentUser.streak || 0;
-
-      const partes = currentUser.nome.split(' ');
-      const iniciais = (partes[0][0] + (partes[1] ? partes[1][0] : '')).toUpperCase();
-      document.getElementById('user-avatar-initials').innerText = iniciais;
-    }
-
-    // 5. RENDERIZAÇÃO DO FEED
     function renderizarFeed() {
-      const container = document.getElementById('posts-container');
-      const emptyState = document.getElementById('feed-empty-state');
+      const feed = document.getElementById('feed-posts');
+      const vazio = document.getElementById('feed-vazio');
+      feed.innerHTML = '';
 
       if (!posts || posts.length === 0) {
-        if (emptyState) emptyState.classList.remove('hidden');
+        vazio.classList.remove('hidden');
         return;
       }
+      vazio.classList.add('hidden');
 
-      container.innerHTML = '';
       posts.forEach(post => {
-        const partes = post.nome.split(' ');
-        const iniciais = (partes[0][0] + (partes[1] ? partes[1][0] : '')).toUpperCase();
-
-        const card = document.createElement('article');
-        card.className = "bg-neutral-900 border gold-border rounded-2xl overflow-hidden shadow-xl";
-        card.innerHTML = `
-          <div class="flex items-center justify-between p-3.5">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-full gold-gradient p-[1.5px]">
-                <div class="w-full h-full bg-neutral-950 rounded-full flex items-center justify-center font-black text-xs text-gold-400">
-                  ${iniciais}
-                </div>
-              </div>
-              <div>
-                <div class="flex items-center gap-1.5">
-                  <h4 class="text-xs font-bold text-white">${post.nome}</h4>
-                  <span class="inline-flex items-center gap-0.5 bg-gold-500/10 border gold-border text-gold-400 text-[9px] font-black px-1.5 py-0.5 rounded-full">
-                    <i data-lucide="flame" class="w-2.5 h-2.5 fill-gold-400"></i> ${post.streak}d
-                  </span>
-                </div>
-                <p class="text-[10px] text-neutral-400">${post.instagram} • ${post.hora}</p>
-              </div>
+        const item = document.createElement('article');
+        item.className = "bg-neutral-900 border gold-border rounded-2xl overflow-hidden shadow-lg";
+        item.innerHTML = `
+          <div class="flex items-center justify-between p-3">
+            <div>
+              <p class="text-xs font-bold text-white">${post.nome}</p>
+              <p class="text-[10px] text-yellow-400">${post.instagram}</p>
             </div>
-            <span class="bg-gold-500/10 border gold-border text-gold-400 font-black text-xs px-2 py-0.5 rounded-lg">+${post.pontosGanhos || 20} pts</span>
+            <span class="text-xs font-black text-yellow-400 bg-yellow-500/10 px-2 py-0.5 rounded border gold-border">+${post.pontos} pts</span>
           </div>
-
-          <div class="relative aspect-square w-full bg-black">
-            <img src="${post.foto}" class="w-full h-full object-cover">
-            <div class="absolute bottom-3 left-3 flex gap-2">
-              <span class="bg-black/80 backdrop-blur-md text-white text-[10px] font-bold px-2 py-1 rounded-md flex items-center gap-1 border border-neutral-800">
-                <i data-lucide="dumbbell" class="w-3 h-3 text-gold-400"></i> ${post.modalidade}
-              </span>
-              <span class="bg-gold-500 text-neutral-950 text-[10px] font-black px-2 py-1 rounded-md flex items-center gap-1">
-                Studio LV
-              </span>
-            </div>
-          </div>
-
-          <div class="p-3.5">
-            <p class="text-xs text-neutral-200 mb-2.5"><span class="font-bold text-white">${post.instagram}</span> ${post.legenda}</p>
-            <div class="flex items-center gap-2 border-t border-neutral-800/80 pt-2.5">
-              <button onclick="reagir('${post.id}', 'fogo', this)" class="flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-neutral-950 border border-neutral-800 text-neutral-300 hover:text-gold-400 transition">
-                🔥 <span>${post.reacoes?.fogo || 1}</span>
-              </button>
-              <button onclick="reagir('${post.id}', 'braco', this)" class="flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-neutral-950 border border-neutral-800 text-neutral-300 hover:text-gold-400 transition">
-                💪 <span>${post.reacoes?.braco || 0}</span>
-              </button>
-              <button onclick="reagir('${post.id}', 'palma', this)" class="flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-neutral-950 border border-neutral-800 text-neutral-300 hover:text-gold-400 transition">
-                👏 <span>${post.reacoes?.palma || 0}</span>
-              </button>
+          <img src="${post.foto}" class="w-full aspect-square object-cover bg-black">
+          <div class="p-3 space-y-2">
+            <span class="inline-block bg-neutral-950 text-[10px] font-bold px-2 py-0.5 rounded border border-neutral-800 text-neutral-300">${post.modalidade}</span>
+            <p class="text-xs text-neutral-200">${post.legenda}</p>
+            <div class="flex gap-2 pt-1 border-t border-neutral-800">
+              <button onclick="reagir('${post.id}', 'fogo', this)" class="px-2.5 py-1 rounded bg-neutral-950 border border-neutral-800 text-xs text-neutral-300">🔥 <span>${post.reacoes?.fogo || 0}</span></button>
+              <button onclick="reagir('${post.id}', 'braco', this)" class="px-2.5 py-1 rounded bg-neutral-950 border border-neutral-800 text-xs text-neutral-300">💪 <span>${post.reacoes?.braco || 0}</span></button>
             </div>
           </div>
         `;
-        container.appendChild(card);
+        feed.appendChild(item);
       });
       lucide.createIcons();
     }
 
-    function reagir(postId, tipo, btn) {
-      const post = posts.find(p => p.id === postId);
-      if (post) {
-        if (!post.reacoes) post.reacoes = { fogo: 0, braco: 0, palma: 0 };
-        post.reacoes[tipo] = (post.reacoes[tipo] || 0) + 1;
-        btn.querySelector('span').innerText = post.reacoes[tipo];
-        btn.classList.add('border-gold-500', 'text-gold-400');
-        localStorage.setItem('arena_lv_posts', JSON.stringify(posts));
+    function reagir(id, tipo, btn) {
+      const p = posts.find(x => x.id === id);
+      if (p) {
+        if (!p.reacoes) p.reacoes = { fogo: 0, braco: 0 };
+        p.reacoes[tipo] = (p.reacoes[tipo] || 0) + 1;
+        btn.querySelector('span').innerText = p.reacoes[tipo];
+        localStorage.setItem('alv_posts', JSON.stringify(posts));
       }
     }
 
-    // 6. RANKING
     function renderizarRanking() {
-      const rankingContainer = document.getElementById('ranking-list');
-      rankingContainer.innerHTML = '';
+      const rank = document.getElementById('lista-ranking');
+      rank.innerHTML = '';
 
       if (!alunos || alunos.length === 0) {
-        rankingContainer.innerHTML = `
-          <div class="p-6 text-center bg-neutral-900 border border-neutral-800 rounded-2xl">
-            <p class="text-xs text-neutral-400">Nenhum aluno cadastrado para exibir no ranking ainda.</p>
-          </div>
-        `;
+        rank.innerHTML = `<p class="text-xs text-neutral-500 text-center py-4">Nenhum aluno pontuou ainda.</p>`;
         return;
       }
 
       const ordenados = [...alunos].sort((a, b) => (b.pontos || 0) - (a.pontos || 0));
 
-      ordenados.forEach((aluno, index) => {
-        const posicao = index + 1;
-        const partes = aluno.nome.split(' ');
-        const iniciais = (partes[0][0] + (partes[1] ? partes[1][0] : '')).toUpperCase();
-        const souEu = currentUser && aluno.id === currentUser.id;
-
-        const item = document.createElement('div');
-        item.className = `flex items-center justify-between p-3.5 rounded-xl border ${
-          souEu 
-            ? 'bg-gold-500/10 border-gold-500 shadow-md shadow-gold-500/10' 
-            : 'bg-neutral-900 border-neutral-800'
-        }`;
-
-        let medalha = `<span class="text-xs font-black text-neutral-500 w-5">#${posicao}</span>`;
-        if (posicao === 1) medalha = `<span class="text-sm">🥇</span>`;
-        if (posicao === 2) medalha = `<span class="text-sm">🥈</span>`;
-        if (posicao === 3) medalha = `<span class="text-sm">🥉</span>`;
-
-        item.innerHTML = `
+      ordenados.forEach((al, i) => {
+        const row = document.createElement('div');
+        const souEu = usuarioAtual && al.id === usuarioAtual.id;
+        row.className = `flex justify-between items-center p-3 rounded-xl border ${souEu ? 'bg-yellow-500/10 border-yellow-500' : 'bg-neutral-900 border-neutral-800'}`;
+        row.innerHTML = `
           <div class="flex items-center gap-3">
-            ${medalha}
-            <div class="w-9 h-9 rounded-full gold-gradient p-[1px]">
-              <div class="w-full h-full bg-neutral-950 rounded-full flex items-center justify-center font-bold text-[10px] text-gold-400">
-                ${iniciais}
-              </div>
-            </div>
+            <span class="text-xs font-black text-yellow-400 w-4">#${i + 1}</span>
             <div>
-              <h4 class="text-xs font-bold text-white flex items-center gap-1.5">
-                ${aluno.nome}
-                ${souEu ? '<span class="bg-gold-500 text-neutral-950 text-[9px] font-black px-1.5 py-0.2 rounded">VOCÊ</span>' : ''}
-              </h4>
-              <p class="text-[10px] text-neutral-400">${aluno.instagram} • ${aluno.streak || 0}d streak</p>
+              <p class="text-xs font-bold text-white">${al.nome} ${souEu ? '<span class="text-[9px] bg-yellow-500 text-black px-1 rounded font-black">VOCÊ</span>' : ''}</p>
+              <p class="text-[10px] text-neutral-400">${al.instagram}</p>
             </div>
           </div>
-          <span class="text-sm font-black text-gold-400">${aluno.pontos || 0} <span class="text-[10px] text-neutral-500">pts</span></span>
+          <span class="text-xs font-black text-yellow-400">${al.pontos || 0} pts</span>
         `;
-        rankingContainer.appendChild(item);
+        rank.appendChild(row);
       });
     }
 
-    // 7. NAVEGAÇÃO E MODAIS
-    function trocarAba(aba) {
-      const views = ['feed', 'ranking', 'perfil', 'admin'];
-      views.forEach(v => {
-        document.getElementById(`view-${v}`).classList.add('hidden');
-        const btn = document.getElementById(`nav-${v}`);
-        btn.classList.remove('text-gold-400');
-        btn.classList.add('text-neutral-500');
-      });
+    function entrarAdmin() {
+      const s = document.getElementById('admin-senha').value;
+      if (s === SENHA_ADMIN) {
+        document.getElementById('admin-login').classList.add('hidden');
+        document.getElementById('admin-painel').classList.remove('hidden');
+        renderizarAtividades();
+        renderizarListaAlunosAdmin();
+      } else {
+        alert('Senha incorreta!');
+      }
+    }
 
-      document.getElementById(`view-${aba}`).classList.remove('hidden');
-      const activeBtn = document.getElementById(`nav-${aba}`);
-      activeBtn.classList.remove('text-neutral-500');
-      activeBtn.classList.add('text-gold-400');
+    function renderizarListaAlunosAdmin() {
+      document.getElementById('total-alunos').innerText = alunos.length;
+      const l = document.getElementById('admin-alunos-lista');
+      l.innerHTML = '';
+      alunos.forEach(a => {
+        const item = document.createElement('div');
+        item.className = "flex justify-between p-1.5 bg-neutral-950 rounded border border-neutral-900";
+        item.innerHTML = `<span>${a.nome} (${a.whatsapp || 'sem whats'})</span><span class="text-yellow-400 font-bold">${a.pontos || 0} pts</span>`;
+        l.appendChild(item);
+      });
+    }
+
+    function mudarAba(aba) {
+      ['feed', 'ranking', 'perfil', 'admin'].forEach(tab => {
+        document.getElementById(`tab-${tab}`).classList.add('hidden');
+        document.getElementById(`btn-${tab}`).classList.remove('text-yellow-400');
+        document.getElementById(`btn-${tab}`).classList.add('text-neutral-500');
+      });
+      document.getElementById(`tab-${aba}`).classList.remove('hidden');
+      document.getElementById(`btn-${aba}`).classList.remove('text-neutral-500');
+      document.getElementById(`btn-${aba}`).classList.add('text-yellow-400');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function abrirModalCheckin() {
-      if (!currentUser) {
-        document.getElementById('modal-cadastro').classList.remove('hidden');
-        return;
-      }
+    function abrirCheckin() {
+      if (!usuarioAtual) return document.getElementById('modal-cadastro').classList.remove('hidden');
       document.getElementById('modal-checkin').classList.remove('hidden');
     }
 
-    function fecharModalCheckin() {
+    function fecharCheckin() {
       document.getElementById('modal-checkin').classList.add('hidden');
     }
 
-    function copiarLinkConviteWhatsApp() {
-      const linkBase = window.location.href.split('?')[0];
-      const mensagem = `🔥 *DESAFIO STUDIO LV - ARENA OFICIAL* 🔥\n\nFala time! Nosso app oficial de constância já está no ar.\n\n👉 Acesse agora para fazer seu cadastro e pontuar:\n${linkBase}\n\nRegistre seu treino e dispute o topo do pódio! 🏆💪`;
-
-      navigator.clipboard.writeText(mensagem).then(() => {
-        alert('Mensagem e link copiados com sucesso! Basta colar no grupo de WhatsApp da academia.');
-      }).catch(() => {
-        prompt('Copie a mensagem abaixo:', mensagem);
-      });
+    function compartilharWhatsApp() {
+      const link = window.location.href.split('?')[0];
+      const txt = `🔥 *ARENA STUDIO LV* 🔥\n\nAcesse nosso app oficial de treinos, faça seu check-in e concorra no ranking:\n\n${link}`;
+      navigator.clipboard.writeText(txt).then(() => alert('Mensagem e link copiados com sucesso!')).catch(() => prompt('Copie:', txt));
     }
 
     function fazerLogout() {
-      if (confirm('Deseja realmente sair? Seus dados continuam salvos.')) {
-        localStorage.removeItem('arena_lv_current_user');
-        currentUser = null;
+      if (confirm('Deseja sair deste usuário no aparelho?')) {
+        localStorage.removeItem('alv_usuario');
         location.reload();
       }
     }
